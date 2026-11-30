@@ -1,0 +1,735 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-30",
+  "providers": [
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "Payments",
+      "docs_url": "https://docs.stripe.com/sdks",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "stripe",
+          "changelog": "https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md",
+          "latest": "17.1.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "stripe",
+          "changelog": "https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md",
+          "latest": "23.2.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@stripe/stripe-js",
+          "changelog": "https://github.com/stripe/stripe-js/releases",
+          "latest": "10.4.0"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "stripe/stripe-php",
+          "changelog": "https://github.com/stripe/stripe-php/blob/master/CHANGELOG.md",
+          "latest": "23.1.0"
+        },
+        {
+          "ecosystem": "Maven",
+          "name": "com.stripe:stripe-java",
+          "changelog": "https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md",
+          "latest": "34.2.0"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "stripe",
+          "changelog": "https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md",
+          "latest": "21.1.0"
+        },
+        {
+          "ecosystem": "NuGet",
+          "name": "Stripe.net",
+          "changelog": "https://github.com/stripe/stripe-dotnet/blob/master/CHANGELOG.md",
+          "latest": "53.2.0"
+        },
+        {
+          "ecosystem": "Go",
+          "name": "github.com/stripe/stripe-go/v87",
+          "changelog": "https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md",
+          "latest": "87.2.0"
+        }
+      ],
+      "apis": [
+        {
+          "id": "stripe-core",
+          "name": "Stripe API",
+          "docs_url": "https://docs.stripe.com/upgrades",
+          "context": "stripe",
+          "hosts": [
+            "api.stripe.com"
+          ],
+          "version_patterns": [
+            "(?i)(?:api_version|apiVersion|stripe_version|stripeVersion|Stripe-Version)['\"]?\\s*(?:=>|[:=,])\\s*['\"](\\d{4}-\\d{2}-\\d{2}(?:\\.[a-z]+)?)['\"]"
+          ],
+          "sdk_pins": [
+            {
+              "ecosystem": "PyPI",
+              "package": "stripe",
+              "file": "stripe/_api_version.py",
+              "regex": "CURRENT\\s*=\\s*[\"']([^\"']+)[\"']"
+            },
+            {
+              "ecosystem": "npm",
+              "package": "stripe",
+              "file": "cjs/apiVersion.js",
+              "regex": "ApiVersion\\s*=\\s*[\"']([^\"']+)[\"']"
+            },
+            {
+              "ecosystem": "npm",
+              "package": "stripe",
+              "file": "esm/apiVersion.js",
+              "regex": "ApiVersion\\s*=\\s*[\"']([^\"']+)[\"']"
+            },
+            {
+              "ecosystem": "Packagist",
+              "package": "stripe/stripe-php",
+              "file": "lib/Util/ApiVersion.php",
+              "regex": "CURRENT\\s*=\\s*[\"']([^\"']+)[\"']"
+            }
+          ],
+          "lifecycle": {
+            "type": "latest-only"
+          },
+          "latest": "2026-11-18.endive",
+          "latest_source": {
+            "url": "https://raw.githubusercontent.com/stripe/stripe-python/master/stripe/_api_version.py",
+            "regex": "CURRENT\\s*=\\s*[\"']([^\"']+)[\"']"
+          },
+          "release_notes": "https://docs.stripe.com/changelog/{codename}.md"
+        }
+      ],
+      "watch_urls": [
+        "https://docs.stripe.com/changelog"
+      ]
+    },
+    {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "category": "Payments",
+      "docs_url": "https://razorpay.com/docs/api/",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "razorpay",
+          "latest": "2.0.1"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "razorpay",
+          "latest": "2.9.8"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "razorpay/razorpay",
+          "latest": "2.9.3"
+        },
+        {
+          "ecosystem": "Maven",
+          "name": "com.razorpay:razorpay-java",
+          "latest": "1.4.10"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "razorpay",
+          "latest": "3.2.4"
+        },
+        {
+          "ecosystem": "NuGet",
+          "name": "Razorpay",
+          "latest": "3.3.2"
+        },
+        {
+          "ecosystem": "Go",
+          "name": "github.com/razorpay/razorpay-go",
+          "latest": "1.4.1"
+        }
+      ],
+      "apis": [
+        {
+          "id": "razorpay-api",
+          "name": "Razorpay API",
+          "docs_url": "https://razorpay.com/docs/api/",
+          "context": "razorpay",
+          "hosts": [
+            "api.razorpay.com"
+          ],
+          "endpoints": [
+            {
+              "regex": "api\\.razorpay\\.com/v1",
+              "status": "current",
+              "version": "v1"
+            },
+            {
+              "regex": "checkout\\.razorpay\\.com/v1/checkout\\.js",
+              "status": "current",
+              "version": "Checkout v1"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://razorpay.com/docs/llms.txt"
+      ]
+    },
+    {
+      "id": "braintree",
+      "name": "Braintree",
+      "category": "Payments",
+      "docs_url": "https://developer.paypal.com/braintree/docs/",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "braintree",
+          "changelog": "https://github.com/braintree/braintree_python/blob/master/CHANGELOG.md",
+          "latest": "4.48.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "braintree",
+          "latest": "3.41.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "braintree-web",
+          "latest": "3.148.0"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "braintree/braintree_php",
+          "latest": "6.40.0"
+        },
+        {
+          "ecosystem": "Maven",
+          "name": "com.braintreepayments.gateway:braintree-java",
+          "latest": "3.56.0"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "braintree",
+          "latest": "4.42.0"
+        },
+        {
+          "ecosystem": "NuGet",
+          "name": "Braintree",
+          "latest": "5.42.0"
+        }
+      ]
+    },
+    {
+      "id": "gocardless",
+      "name": "GoCardless",
+      "category": "Payments",
+      "docs_url": "https://developer.gocardless.com/api-reference",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "gocardless_pro",
+          "changelog": "https://github.com/gocardless/gocardless-pro-python/releases",
+          "latest": "3.28.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "gocardless-nodejs",
+          "latest": "11.9.0"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "gocardless/gocardless-pro",
+          "latest": "8.23.0"
+        },
+        {
+          "ecosystem": "Maven",
+          "name": "com.gocardless:gocardless-pro",
+          "latest": "9.22.0"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "gocardless_pro",
+          "latest": "4.26.0"
+        },
+        {
+          "ecosystem": "NuGet",
+          "name": "GoCardless",
+          "latest": "11.5.0"
+        }
+      ],
+      "apis": [
+        {
+          "id": "gocardless-api",
+          "name": "GoCardless API",
+          "docs_url": "https://developer.gocardless.com/api-reference",
+          "context": "gocardless",
+          "hosts": [
+            "api.gocardless.com"
+          ],
+          "version_patterns": [
+            "GoCardless-Version['\"]?\\s*(?:=>|[:=,])\\s*['\"](\\d{4}-\\d{2}-\\d{2})['\"]"
+          ],
+          "sdk_pins": [
+            {
+              "ecosystem": "PyPI",
+              "package": "gocardless_pro",
+              "file": "gocardless_pro/api_client.py",
+              "regex": "GoCardless-Version['\"]?\\s*(?:=>|[:=,])\\s*['\"](\\d{4}-\\d{2}-\\d{2})['\"]"
+            }
+          ],
+          "versions": [
+            {
+              "version": "2015-07-06",
+              "status": "current"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://docs.gocardless.com/docs/api-reference/changelog"
+      ]
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "category": "Payments",
+      "docs_url": "https://developer.paypal.com/api/rest/",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "paypal-server-sdk",
+          "latest": "2.4.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@paypal/paypal-server-sdk",
+          "latest": "2.5.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@paypal/paypal-js",
+          "latest": "11.3.0"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "paypal/paypal-server-sdk",
+          "latest": "2.4.0"
+        },
+        {
+          "ecosystem": "Maven",
+          "name": "com.paypal.sdk:paypal-server-sdk",
+          "latest": "2.4.0"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "paypal-server-sdk",
+          "latest": "2.4.0"
+        },
+        {
+          "ecosystem": "NuGet",
+          "name": "PayPalServerSDK",
+          "latest": "2.4.0"
+        },
+        {
+          "ecosystem": "PyPI",
+          "name": "paypalrestsdk",
+          "deprecated": true,
+          "replacement": "paypal-server-sdk",
+          "note": "Legacy PayPal REST SDK (v1 APIs) is deprecated; use the PayPal Server SDK",
+          "latest": "1.13.3"
+        },
+        {
+          "ecosystem": "PyPI",
+          "name": "paypal-checkout-serversdk",
+          "deprecated": true,
+          "replacement": "paypal-server-sdk",
+          "note": "Checkout Server SDK is archived by PayPal; use the PayPal Server SDK",
+          "latest": "1.0.3"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "paypal-rest-sdk",
+          "deprecated": true,
+          "replacement": "@paypal/paypal-server-sdk",
+          "note": "Legacy PayPal REST SDK (v1 APIs) is deprecated; use the PayPal Server SDK",
+          "latest": "1.8.1"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@paypal/checkout-server-sdk",
+          "deprecated": true,
+          "replacement": "@paypal/paypal-server-sdk",
+          "note": "Checkout Server SDK is archived by PayPal; use the PayPal Server SDK",
+          "latest": "1.0.3"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "paypal/rest-api-sdk-php",
+          "deprecated": true,
+          "replacement": "paypal/paypal-server-sdk",
+          "note": "Legacy PayPal REST SDK (v1 APIs) is deprecated; use the PayPal Server SDK",
+          "latest": "1.14.0"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "paypal-sdk-rest",
+          "deprecated": true,
+          "replacement": "paypal-server-sdk",
+          "note": "Legacy PayPal REST SDK (v1 APIs) is deprecated; use the PayPal Server SDK",
+          "latest": "1.7.6"
+        }
+      ],
+      "apis": [
+        {
+          "id": "paypal-api",
+          "name": "PayPal API",
+          "docs_url": "https://developer.paypal.com/upgrade/guide",
+          "context": "paypal",
+          "hosts": [
+            "api.paypal.com",
+            "api-m.paypal.com",
+            "api.sandbox.paypal.com",
+            "api-m.sandbox.paypal.com"
+          ],
+          "endpoints": [
+            {
+              "regex": "api(?:-3t)?(?:\\.sandbox)?\\.paypal\\.com/nvp|['\"](?:SetExpressCheckout|DoExpressCheckoutPayment|GetExpressCheckoutDetails|CreateRecurringPaymentsProfile|ManageRecurringPaymentsProfileStatus)['\"]",
+              "status": "deprecated",
+              "version": "NVP Express Checkout",
+              "since": "2017-01-01",
+              "note": "NVP/SOAP Express Checkout is deprecated since 2017-01-01",
+              "replacement": "Orders v2 REST API (/v2/checkout/orders) + JS SDK",
+              "docs": "https://developer.paypal.com/upgrade/guide"
+            },
+            {
+              "regex": "api(?:-3t|-aa)?(?:\\.sandbox)?\\.paypal\\.com/2\\.0/",
+              "status": "deprecated",
+              "version": "SOAP API",
+              "note": "SOAP APIs are legacy",
+              "replacement": "PayPal REST APIs",
+              "docs": "https://developer.paypal.com/upgrade/guide"
+            },
+            {
+              "regex": "paypal\\.com/cgi-bin/webscr",
+              "status": "deprecated",
+              "version": "Legacy checkout redirect",
+              "note": "Legacy Express Checkout / Payments Standard redirect",
+              "replacement": "JS SDK + Orders v2",
+              "docs": "https://developer.paypal.com/upgrade/guide"
+            },
+            {
+              "regex": "/v1/payments/(?:payment|sale|authorization|capture|refund|orders)",
+              "status": "deprecated",
+              "version": "Payments v1",
+              "note": "PayPal marks Payments v1 as deprecated and slated for removal",
+              "replacement": "Orders v2 (/v2/checkout/orders) + Payments v2",
+              "docs": "https://developer.paypal.com/api/rest/integration/payments-api/v1-v2-migration"
+            },
+            {
+              "regex": "/v2/checkout/orders",
+              "status": "current",
+              "version": "Orders v2"
+            },
+            {
+              "regex": "/v2/payments/",
+              "status": "current",
+              "version": "Payments v2"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://developer.paypal.com/upgrade/guide"
+      ]
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "category": "Payments",
+      "docs_url": "https://www.paytmpayments.com/docs",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "paytmchecksum",
+          "latest": "1.7.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "paytmchecksum",
+          "latest": "1.5.1"
+        }
+      ],
+      "apis": [
+        {
+          "id": "paytm-pg",
+          "name": "Paytm Payment Gateway API",
+          "docs_url": "https://www.paytmpayments.com/docs",
+          "context": "paytm",
+          "hosts": [
+            "secure.paytmpayments.com",
+            "securestage.paytmpayments.com"
+          ],
+          "endpoints": [
+            {
+              "regex": "/theia/api/v1/initiateTransaction",
+              "status": "current",
+              "version": "Initiate Transaction v1"
+            },
+            {
+              "regex": "/v3/order/status",
+              "status": "current",
+              "version": "Transaction Status v3"
+            },
+            {
+              "regex": "/refund/apply",
+              "status": "current",
+              "version": "Refund"
+            },
+            {
+              "regex": "/theia/processTransaction",
+              "status": "deprecated",
+              "version": "Legacy form-post flow",
+              "replacement": "Initiate Transaction API + JS Checkout",
+              "docs": "https://www.paytmpayments.com/docs/v1/payment-gateway/deprecated-flow-integration"
+            },
+            {
+              "regex": "securegw(?:-stage)?\\.paytm\\.in",
+              "status": "supported",
+              "version": "Old host",
+              "note": "Current Paytm docs use secure.paytmpayments.com / securestage.paytmpayments.com",
+              "replacement": "secure.paytmpayments.com"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://www.paytmpayments.com/docs"
+      ]
+    },
+    {
+      "id": "paymob",
+      "name": "Paymob",
+      "category": "Payments",
+      "docs_url": "https://developers.paymob.com/",
+      "apis": [
+        {
+          "id": "paymob-accept",
+          "name": "Paymob Accept API",
+          "docs_url": "https://developers.paymob.com/",
+          "context": "paymob",
+          "hosts": [
+            "accept.paymob.com"
+          ],
+          "endpoints": [
+            {
+              "regex": "api/acceptance/(?:payment_keys|iframes|payments/pay)|api/ecommerce/orders|api/auth/tokens",
+              "status": "supported",
+              "version": "Legacy Accept flow",
+              "note": "Older 3-step flow (auth token -> order -> payment key); Paymob recommends the Intention API for new integrations",
+              "replacement": "Intention API (/v1/intention/) + Unified Checkout",
+              "docs": "https://developers.paymob.com/egypt/api-reference-guide/basics-of-api"
+            },
+            {
+              "regex": "v1/intention/",
+              "status": "current",
+              "version": "Intention API"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://developers.paymob.com/paymob-docs/llms.txt"
+      ]
+    },
+    {
+      "id": "mpesa",
+      "name": "M-Pesa (Safaricom Daraja)",
+      "category": "Payments",
+      "docs_url": "https://developer.safaricom.co.ke/APIs",
+      "apis": [
+        {
+          "id": "daraja",
+          "name": "Daraja API",
+          "docs_url": "https://developer.safaricom.co.ke/APIs",
+          "context": "safaricom|mpesa",
+          "hosts": [
+            "api.safaricom.co.ke",
+            "sandbox.safaricom.co.ke"
+          ],
+          "endpoints": [
+            {
+              "regex": "/mpesa/stkpush/v1/processrequest",
+              "status": "current",
+              "version": "M-Pesa Express (STK Push) v1"
+            },
+            {
+              "regex": "/mpesa/stkpushquery/v1/query",
+              "status": "current",
+              "version": "STK Push Query v1"
+            },
+            {
+              "regex": "/oauth/v1/generate",
+              "status": "current",
+              "version": "OAuth v1"
+            },
+            {
+              "regex": "/mpesa/accountbalance/v1/query",
+              "status": "current",
+              "version": "Account Balance v1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "category": "E-commerce",
+      "docs_url": "https://shopify.dev/docs/api",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "ShopifyAPI",
+          "changelog": "https://github.com/Shopify/shopify_python_api/blob/main/CHANGELOG",
+          "latest": "12.7.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@shopify/shopify-api",
+          "latest": "15.1.2"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@shopify/admin-api-client",
+          "latest": "2.0.1"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "shopify/shopify-api",
+          "latest": "6.1.1"
+        },
+        {
+          "ecosystem": "RubyGems",
+          "name": "shopify_api",
+          "latest": "16.4.0"
+        }
+      ],
+      "apis": [
+        {
+          "id": "shopify-admin",
+          "name": "Shopify Admin API",
+          "docs_url": "https://shopify.dev/docs/api/usage/versioning",
+          "context": "shopify",
+          "hosts": [
+            "myshopify.com/admin"
+          ],
+          "version_patterns": [
+            "/admin/api/(\\d{4}-\\d{2})/",
+            "(?i)\\bapi_?version\\b['\"]?\\s*(?:=>|[:=,])\\s*['\"](\\d{4}-\\d{2})['\"]"
+          ],
+          "lifecycle": {
+            "type": "quarterly-dated",
+            "support_months": 12,
+            "warn_days": 90
+          },
+          "release_notes": "https://shopify.dev/docs/api/release-notes/{version}"
+        }
+      ],
+      "watch_urls": [
+        "https://shopify.dev/docs/api/usage/versioning"
+      ]
+    },
+    {
+      "id": "amazon-sp",
+      "name": "Amazon Selling Partner",
+      "category": "E-commerce",
+      "docs_url": "https://developer-docs.amazon.com/sp-api/",
+      "apis": [
+        {
+          "id": "amazon-seller-api",
+          "name": "Amazon seller API",
+          "docs_url": "https://developer-docs.amazon.com/sp-api/",
+          "context": "amazon",
+          "endpoints": [
+            {
+              "regex": "mws(?:-eu|-fe)?\\.amazonservices\\.[a-z.]+",
+              "status": "sunset",
+              "version": "MWS",
+              "sunset": "2024-03-31",
+              "note": "Amazon Marketplace Web Service (MWS) has been retired",
+              "replacement": "Selling Partner API (SP-API)",
+              "docs": "https://developer-docs.amazon.com/sp-api/changelog/important-amazon-marketplace-web-service-mws-removal-dates"
+            },
+            {
+              "regex": "sellingpartnerapi-(?:na|eu|fe)\\.amazon\\.com",
+              "status": "current",
+              "version": "SP-API"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://developer-docs.amazon.com/sp-api/docs/sp-api-deprecation-schedule"
+      ]
+    },
+    {
+      "id": "woocommerce",
+      "name": "WooCommerce",
+      "category": "E-commerce",
+      "docs_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+      "packages": [
+        {
+          "ecosystem": "PyPI",
+          "name": "WooCommerce",
+          "latest": "3.0.0"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@woocommerce/woocommerce-rest-api",
+          "latest": "1.0.2"
+        },
+        {
+          "ecosystem": "Packagist",
+          "name": "automattic/woocommerce",
+          "latest": "3.1.1"
+        }
+      ],
+      "apis": [
+        {
+          "id": "woocommerce-rest",
+          "name": "WooCommerce REST API",
+          "docs_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+          "context": "woocommerce|wc-api|wp-json/wc",
+          "endpoints": [
+            {
+              "regex": "/wc-api/v\\d",
+              "status": "deprecated",
+              "version": "Legacy REST API",
+              "note": "The legacy WC REST API (/wc-api/) was removed from WooCommerce core",
+              "replacement": "WC REST API v3 (/wp-json/wc/v3)"
+            },
+            {
+              "regex": "/wp-json/wc/v[12]\\b",
+              "status": "supported",
+              "version": "v1/v2",
+              "note": "Older REST version",
+              "replacement": "/wp-json/wc/v3"
+            },
+            {
+              "regex": "/wp-json/wc/v3",
+              "status": "current",
+              "version": "v3"
+            }
+          ]
+        }
+      ],
+      "watch_urls": [
+        "https://developer.woocommerce.com/docs/apis/rest-api/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh latest versions and watch provider docs
+        run: python -I watcher/update_latest.py
+
+      - name: Validate catalog with the scanner's own validator
+        run: |
+          python -m pip install --quiet "git+https://github.com/Tarunkumar0601/integration-watcher-core"
+          integration-watch catalog list --catalog catalog.json > /dev/null
+
+      - name: Open issues for new majors and changed docs pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'EOF'
+          import json, subprocess
+          changes = json.load(open("changes.json"))
+          def issue(title, body, label):
+              subprocess.run(["gh", "label", "create", label, "--force", "--color", "C5DEF5"], check=False)
+              found = subprocess.run(
+                  ["gh", "issue", "list", "--state", "open", "--search", f'"{title}" in:title', "--json", "number"],
+                  capture_output=True, text=True, check=True,
+              ).stdout
+              if json.loads(found or "[]"):
+                  return
+              subprocess.run(["gh", "issue", "create", "--title", title, "--body", body, "--label", label], check=True)
+          for c in changes["packages"]:
+              if c.get("major"):
+                  issue(
+                      f"[{c['provider']}] {c['ecosystem']}:{c['name']} {c['from']} -> {c['to']} (new major)",
+                      "A new major SDK version was published. Review `min_supported` and any API changes it implies.",
+                      f"provider:{c['provider']}",
+                  )
+          for p in changes["pages"]:
+              issue(
+                  f"[{p['provider']}] provider docs changed: {p['url']}",
+                  f"The watched page changed. Check it for API version or deprecation changes and update "
+                  f"`versions` / `endpoints` in catalog.json if needed.\n\n{p['url']}",
+                  f"provider:{p['provider']}",
+              )
+          for e in changes["errors"]:
+              print(f"::warning::{e}")
+          EOF
+
+      - name: Open or update the catalog PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/update-catalog
+          commit-message: "chore: refresh catalog latest versions"
+          title: "chore: refresh catalog latest versions"
+          body-path: changes.json
+          add-paths: |
+            catalog.json
+            state.json
+          delete-branch: true
