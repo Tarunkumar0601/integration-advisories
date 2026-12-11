@@ -1,11 +1,11 @@
 {
   "https://developer-docs.amazon.com/sp-api/docs/sp-api-deprecation-schedule": "9245ecccd205b1a0f3dbeb6eefd617f4ab27f900e3927ad41a0ac74d6896407e",
-  "https://developer.paypal.com/upgrade/guide": "c5d67bdc14f24c5165e489157631f9d4f24c16e561766ec3ff7247b3bec80b5e",
+  "https://developer.paypal.com/upgrade/guide": "e1aba8c3977dcba53cad5f08d1be9c5cce667092fe5662f5befb3971483cc563",
   "https://developer.woocommerce.com/docs/apis/rest-api/": "278c5a9ab190be3cc0e359ae3b381cbd312478aee1d408f7605f7c384b03c621",
-  "https://developers.paymob.com/paymob-docs/llms.txt": "dedaa29cf67cdf84e1ab61ec4572c85e85e997f8f445eb4eb3ddc17d4404e50a",
-  "https://docs.gocardless.com/docs/api-reference/changelog": "de97df057734b2081a5df77b6d88fe1c52cfcba804ddf53c29732b299a127b98",
-  "https://docs.stripe.com/changelog": "dc9a37161c26855ada3b0525c24b29dd42557751179f074c02cb475e4e6a1e56",
-  "https://razorpay.com/docs/llms.txt": "498a5eb39eaaadb8e45aee5afc2bad52a2632947eb5990b2f91a7daa4fe33ae7",
-  "https://shopify.dev/docs/api/usage/versioning": "a6e6a305c1eeabdce6e64050b62773c88e93c6760d1e402c49c3704dc6fe7040",
+  "https://developers.paymob.com/paymob-docs/llms.txt": "8e02910e6724cd5a007b19df81ccb534ce05f4bd074f4b05d4fb9b43b4102d86",
+  "https://docs.gocardless.com/docs/api-reference/changelog": "8034ff3d451b014f2d9e9f54b91c21b370909e8fc95a13a64531001783a3c063",
+  "https://docs.stripe.com/changelog": "9e22e9a4ebe05033e09d31b3b7ef03c7ea0e8f857f6023d029cf36465430df92",
+  "https://razorpay.com/docs/llms.txt": "5f71b2a21a275c96dd9177308dee60ef24e74b370d7e4df37d567d3ccecb43e0",
+  "https://shopify.dev/docs/api/usage/versioning": "24f583dac0aa299c504ab22fa6a2f4992adbce6a3317e6ea0a07faf18247726c",
   "https://www.paytmpayments.com/docs": "337520ea81cd7dfe9f498c5a3f30db6080303372b7fac2ae5ab4479122d99a2b"
 }

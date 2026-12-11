@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-11-30",
+  "generated": "2026-12-11",
   "providers": [
     {
       "id": "stripe",
@@ -18,13 +18,13 @@
           "ecosystem": "npm",
           "name": "stripe",
           "changelog": "https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md",
-          "latest": "23.2.0"
+          "latest": "23.3.0"
         },
         {
           "ecosystem": "npm",
           "name": "@stripe/stripe-js",
           "changelog": "https://github.com/stripe/stripe-js/releases",
-          "latest": "10.4.0"
+          "latest": "10.5.0"
         },
         {
           "ecosystem": "Packagist",
@@ -48,7 +48,7 @@
           "ecosystem": "NuGet",
           "name": "Stripe.net",
           "changelog": "https://github.com/stripe/stripe-dotnet/blob/master/CHANGELOG.md",
-          "latest": "53.2.0"
+          "latest": "53.2.1"
         },
         {
           "ecosystem": "Go",
@@ -194,7 +194,7 @@
         {
           "ecosystem": "npm",
           "name": "braintree",
-          "latest": "3.41.0"
+          "latest": "3.41.1"
         },
         {
           "ecosystem": "npm",
@@ -204,7 +204,7 @@
         {
           "ecosystem": "Packagist",
           "name": "braintree/braintree_php",
-          "latest": "6.40.0"
+          "latest": "6.40.1"
         },
         {
           "ecosystem": "Maven",
@@ -233,32 +233,32 @@
           "ecosystem": "PyPI",
           "name": "gocardless_pro",
           "changelog": "https://github.com/gocardless/gocardless-pro-python/releases",
-          "latest": "3.28.0"
+          "latest": "3.29.1"
         },
         {
           "ecosystem": "npm",
           "name": "gocardless-nodejs",
-          "latest": "11.9.0"
+          "latest": "11.10.1"
         },
         {
           "ecosystem": "Packagist",
           "name": "gocardless/gocardless-pro",
-          "latest": "8.23.0"
+          "latest": "8.24.1"
         },
         {
           "ecosystem": "Maven",
           "name": "com.gocardless:gocardless-pro",
-          "latest": "9.22.0"
+          "latest": "9.23.1"
         },
         {
           "ecosystem": "RubyGems",
           "name": "gocardless_pro",
-          "latest": "4.26.0"
+          "latest": "4.27.1"
         },
         {
           "ecosystem": "NuGet",
           "name": "GoCardless",
-          "latest": "11.5.0"
+          "latest": "11.6.1"
         }
       ],
       "apis": [
@@ -312,7 +312,7 @@
         {
           "ecosystem": "npm",
           "name": "@paypal/paypal-js",
-          "latest": "11.3.0"
+          "latest": "11.3.1"
         },
         {
           "ecosystem": "Packagist",
@@ -600,7 +600,7 @@
         {
           "ecosystem": "npm",
           "name": "@shopify/shopify-api",
-          "latest": "15.1.2"
+          "latest": "15.1.4"
         },
         {
           "ecosystem": "npm",
@@ -615,7 +615,7 @@
         {
           "ecosystem": "RubyGems",
           "name": "shopify_api",
-          "latest": "16.4.0"
+          "latest": "16.4.1"
         }
       ],
       "apis": [
